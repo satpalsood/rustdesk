@@ -37,7 +37,7 @@ env:
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   VERSION: ${{ inputs.version || '1.5.3' }}
   TAG_NAME: ${{ github.ref_type == 'tag' && github.ref_name || format('askexperts247-v{0}', inputs.version || '1.5.3') }}
-  ASKEXPERTS247_RS_PUB_KEY: ${{ inputs.rs_pub_key != '' && inputs.rs_pub_key || vars.RS_PUB_KEY || secrets.RS_PUB_KEY || 'inEvVMBVYEF6Z2U9+4g6X276kCdAQNTniBZNGJ1j9mg=' }}
+  ASKEXPERTS247_RS_PUB_KEY: ${{ inputs.rs_pub_key || vars.RS_PUB_KEY || secrets.RS_PUB_KEY || 'inEvVMBVYEF6Z2U9+4g6X276kCdAQNTniBZNGJ1j9mg=' }}
   MACOS_P12_BASE64: "${{ secrets.MACOS_P12_BASE64 }}"
 
 jobs:
