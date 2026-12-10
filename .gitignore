@@ -60,3 +60,10 @@ flutter/web/
 /third_party/libdrmtap/
 # Local git worktrees
 .worktrees/
+# Rebranded brand assets
+!flutter/assets/icon.png
+!flutter/assets/logo.png
+!flutter/assets/logo_light.png
+!flutter/assets/logo_dark.png
+!deploy/download-page/logo.png
+!deploy/download-page/favicon.png

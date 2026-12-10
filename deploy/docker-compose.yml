@@ -1,0 +1,41 @@
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:latest
+    container_name: askexperts247-hbbs
+    command: hbbs -r remote.askexperts247.com:21117 -k _
+    volumes:
+      - rustdesk-server-data:/root
+    network_mode: host
+    restart: unless-stopped
+
+  hbbr:
+    image: rustdesk/rustdesk-server:latest
+    container_name: askexperts247-hbbr
+    command: hbbr -k _
+    volumes:
+      - rustdesk-server-data:/root
+    network_mode: host
+    restart: unless-stopped
+
+  rustdesk-api:
+    image: lejianwen/rustdesk-api:latest
+    container_name: askexperts247-portal
+    expose:
+      - "21114"
+    environment:
+      - TZ=${TZ:-UTC}
+      - RUSTDESK_API_LANG=en
+      - RUSTDESK_API_RUSTDESK_ID_SERVER=remote.askexperts247.com:21116
+      - RUSTDESK_API_RUSTDESK_RELAY_SERVER=remote.askexperts247.com:21117
+      - RUSTDESK_API_RUSTDESK_API_SERVER=https://portal.askexperts247.com
+    volumes:
+      - rustdesk-api-data:/app/data
+      - rustdesk-server-data:/app/conf/data:ro
+    depends_on:
+      - hbbs
+      - hbbr
+    restart: unless-stopped
+
+volumes:
+  rustdesk-server-data:
+  rustdesk-api-data:

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask Experts 247 — Remote Support Download</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --blue: #0066ff;
+      --blue-hover: #0052cc;
+      --orange: #ff914d;
+      --orange-soft: #fff4ec;
+      --blue-soft: #eff6ff;
+      --green: #059669;
+      --radius: 16px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 24px 40px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: #c2410c;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 32px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .primary-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px -6px rgba(0, 102, 255, 0.45);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .detected-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .card.featured {
+      border-color: var(--blue);
+      box-shadow: 0 12px 32px -12px rgba(0, 102, 255, 0.2);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .os-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .os-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .tag.recommended {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-top: 8px;
+    }
+
+    .dl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 14.5px;
+      transition: all 0.15s ease;
+    }
+
+    .dl-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .dl-btn small {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .steps-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .steps-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #ffffff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .step h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .trust-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-check {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 24px 42px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="logo.png" alt="Ask Experts 247" />
+      </a>
+      <div class="nav-actions">
+        <a class="btn-outline" href="https://portal.askexperts247.com" target="_blank" rel="noopener">
+          Technician Portal
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        24/7 Instant Remote IT Support
+      </div>
+      <h1>Get Instant Help From <span>Ask Experts 247</span></h1>
+      <p>
+        Download our lightweight, encrypted remote support tool to connect securely with your Ask Experts 247 technician in seconds.
+      </p>
+
+      <div class="primary-cta-wrap">
+        <a id="primary-dl-btn" class="btn-primary" href="#downloads">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="primary-dl-label">Download Remote Support</span>
+        </a>
+        <div id="detected-os-note" class="detected-note">
+          Pre-configured for remote.askexperts247.com &bull; End-to-end encrypted
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" class="section">
+      <div class="grid-2">
+        <!-- Windows Card -->
+        <div id="card-windows" class="card">
+          <div>
+            <div class="card-header">
+              <div class="os-title">
+                <div class="os-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 2.8V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.75V12.5Z"/>
+                  </svg>
+                </div>
+                Windows
+              </div>
+              <span id="badge-win" class="tag">Windows 10 / 11</span>
+            </div>
+            <p class="card-desc">
+              Use <strong>Quick Support (.exe)</strong> for fast one-time help without installing, or the <strong>Full Installer (.msi)</strong> for always-on managed IT support.
+            </p>
+          </div>
+          <div class="dl-list">
+            <a id="dl-win-exe" class="dl-btn" href="#">
+              <span>Quick Support (askexperts247.exe)</span>
+              <small>64-bit &bull; No install</small>
+            </a>
+            <a id="dl-win-msi" class="dl-btn" href="#">
+              <span>Managed Installer (.msi)</span>
+              <small>64-bit &bull; Unattended service</small>
+            </a>
+            <a id="dl-win-arm" class="dl-btn" href="#">
+              <span>Windows ARM64 (.exe)</span>
+              <small>Snapdragon / Copilot+ PCs</small>
+            </a>
+          </div>
+        </div>
+
+        <!-- macOS Card -->
+        <div id="card-macos" class="card">
+          <div>
+            <div class="card-header">
+              <div class="os-title">
+                <div class="os-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.1 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
+                  </svg>
+                </div>
+                macOS
+              </div>
+              <span id="badge-mac" class="tag">macOS 12+</span>
+            </div>
+            <p class="card-desc">
+              Open the downloaded <strong>.dmg</strong> and drag <strong>AskExperts247</strong> to your Applications folder. Enable Screen Recording &amp; Accessibility when prompted.
+            </p>
+          </div>
+          <div class="dl-list">
+            <a id="dl-mac-arm" class="dl-btn" href="#">
+              <span>macOS Apple Silicon (.dmg)</span>
+              <small>M1 / M2 / M3 / M4</small>
+            </a>
+            <a id="dl-mac-x64" class="dl-btn" href="#">
+              <span>macOS Intel (.dmg)</span>
+              <small>x86_64 Macs</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="steps-card">
+        <h2 class="steps-title">How to Start Your Support Session</h2>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Download the App</h3>
+            <p>Click the download button above for your computer (Windows or Mac). No account or login is needed.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Open Ask Experts 247</h3>
+            <p>Run the downloaded file. You will immediately see your unique <strong>9-digit Support ID</strong> and one-time password.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Share Your ID</h3>
+            <p>Give the ID and password to your Ask Experts 247 technician and click <strong>Accept</strong> when prompted.</p>
+          </div>
+        </div>
+
+        <div class="trust-bar">
+          <span class="trust-item"><span class="trust-check">&#10003;</span> End-to-End Encrypted</span>
+          <span class="trust-item"><span class="trust-check">&#10003;</span> Private Dedicated Server</span>
+          <span class="trust-item"><span class="trust-check">&#10003;</span> You Stay in Control (Disconnect Anytime)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Ask Experts 247. All rights reserved.
+  </footer>
+
+  <script>
+    // Point this to your GitHub Release latest download base URL, or keep "./files" if hosting binaries locally.
+    const RELEASE_BASE_URL = "https://github.com/satpalsood/rustdesk/releases/latest/download";
+
+    const LINKS = {
+      winExe: `${RELEASE_BASE_URL}/askexperts247-x86_64.exe`,
+      winMsi: `${RELEASE_BASE_URL}/askexperts247-x86_64.msi`,
+      winArm: `${RELEASE_BASE_URL}/askexperts247-aarch64.exe`,
+      macArm: `${RELEASE_BASE_URL}/askexperts247-aarch64.dmg`,
+      macX64: `${RELEASE_BASE_URL}/askexperts247-x86_64.dmg`,
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("dl-win-exe").href = LINKS.winExe;
+    document.getElementById("dl-win-msi").href = LINKS.winMsi;
+    document.getElementById("dl-win-arm").href = LINKS.winArm;
+    document.getElementById("dl-mac-arm").href = LINKS.macArm;
+    document.getElementById("dl-mac-x64").href = LINKS.macX64;
+
+    const ua = navigator.userAgent || "";
+    const platform = (navigator.platform || "").toLowerCase();
+    const primaryBtn = document.getElementById("primary-dl-btn");
+    const primaryLabel = document.getElementById("primary-dl-label");
+    const detectedNote = document.getElementById("detected-os-note");
+
+    if (platform.includes("win") || ua.includes("Windows")) {
+      const isArm = ua.includes("ARM64") || ua.includes("WOA");
+      primaryBtn.href = isArm ? LINKS.winArm : LINKS.winExe;
+      primaryLabel.textContent = isArm
+        ? "Download for Windows (ARM64)"
+        : "Download for Windows (askexperts247.exe)";
+      document.getElementById("card-windows").classList.add("featured");
+      const badge = document.getElementById("badge-win");
+      badge.textContent = "Recommended for your PC";
+      badge.classList.add("recommended");
+      detectedNote.textContent = "Detected Windows • Quick Support runs immediately without installation";
+    } else if (platform.includes("mac") || ua.includes("Macintosh")) {
+      primaryBtn.href = LINKS.macArm;
+      primaryLabel.textContent = "Download for macOS (Apple Silicon .dmg)";
+      document.getElementById("card-macos").classList.add("featured");
+      const badge = document.getElementById("badge-mac");
+      badge.textContent = "Recommended for your Mac";
+      badge.classList.add("recommended");
+      detectedNote.textContent = "Detected macOS • Using an older Intel Mac? Choose Intel (.dmg) below";
+    }
+  </script>
+</body>
+</html>

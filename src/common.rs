@@ -2172,7 +2172,11 @@ pub async fn get_key(sync: bool) -> String {
         options.remove("key").unwrap_or_default()
     };
     if key.is_empty() {
-        key = config::RS_PUB_KEY.to_owned();
+        if !BRAND_RS_PUB_KEY.is_empty() {
+            key = BRAND_RS_PUB_KEY.to_owned();
+        } else {
+            key = config::RS_PUB_KEY.to_owned();
+        }
     }
     key
 }
@@ -2506,7 +2510,50 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+const BRAND_APP_NAME: &str = "AskExperts247";
+const BRAND_RENDEZVOUS_SERVER: &str = "remote.askexperts247.com";
+const BRAND_RELAY_SERVER: &str = "remote.askexperts247.com:21117";
+const BRAND_API_SERVER: &str = "https://portal.askexperts247.com";
+// Set at build time via ASKEXPERTS247_RS_PUB_KEY (or paste your id_ed25519.pub below).
+const BRAND_RS_PUB_KEY: &str = match option_env!("ASKEXPERTS247_RS_PUB_KEY") {
+    Some(k) if !k.is_empty() => k,
+    _ => "inEvVMBVYEF6Z2U9+4g6X276kCdAQNTniBZNGJ1j9mg=",
+};
+
+fn apply_brand_defaults() {
+    *config::APP_NAME.write().unwrap() = BRAND_APP_NAME.to_owned();
+    #[cfg(target_os = "macos")]
+    {
+        *config::ORG.write().unwrap() = "com.askexperts247".to_owned();
+    }
+    *config::PROD_RENDEZVOUS_SERVER.write().unwrap() = BRAND_RENDEZVOUS_SERVER.to_owned();
+
+    {
+        let mut overwrite_settings = config::OVERWRITE_SETTINGS.write().unwrap();
+        overwrite_settings.insert(
+            keys::OPTION_CUSTOM_RENDEZVOUS_SERVER.to_owned(),
+            BRAND_RENDEZVOUS_SERVER.to_owned(),
+        );
+        overwrite_settings.insert(
+            keys::OPTION_RELAY_SERVER.to_owned(),
+            BRAND_RELAY_SERVER.to_owned(),
+        );
+        overwrite_settings.insert(
+            keys::OPTION_API_SERVER.to_owned(),
+            BRAND_API_SERVER.to_owned(),
+        );
+        if !BRAND_RS_PUB_KEY.is_empty() {
+            overwrite_settings.insert(keys::OPTION_KEY.to_owned(), BRAND_RS_PUB_KEY.to_owned());
+        }
+    }
+
+    let mut builtin_settings = config::BUILTIN_SETTINGS.write().unwrap();
+    builtin_settings.insert(keys::OPTION_HIDE_NETWORK_SETTINGS.to_owned(), "Y".to_owned());
+    builtin_settings.insert(keys::OPTION_HIDE_SERVER_SETTINGS.to_owned(), "Y".to_owned());
+}
+
 pub fn load_custom_client() {
+    apply_brand_defaults();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2605,6 +2652,7 @@ pub fn get_dst_align_rgba() -> usize {
 }
 
 pub fn read_custom_client(config: &str) {
+    apply_brand_defaults();
     let Ok(data) = decode64(config) else {
         log::error!("Failed to decode custom client config");
         return;
