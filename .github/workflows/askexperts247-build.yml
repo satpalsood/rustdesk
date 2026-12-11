@@ -133,7 +133,20 @@ jobs:
       - name: Force arm64 Dart SDK + engine
         if: ${{ matrix.job.arch == 'aarch64' }}
         run: |
-          $flutterRoot = if ($env:FLUTTER_ROOT) { $env:FLUTTER_ROOT } else { "${{ steps.flutter.outputs['CACHE-PATH'] }}" }
+          $flutterBat = (Get-Command flutter.bat -ErrorAction SilentlyContinue).Source
+          if (-not $flutterBat) {
+            $cacheRoot = "${{ steps.flutter.outputs['CACHE-PATH'] }}"
+            if (Test-Path $cacheRoot) {
+              $flutterBat = (Get-ChildItem -Path $cacheRoot -Filter "flutter.bat" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+            }
+          }
+          if (-not $flutterBat) {
+            Write-Host "flutter.bat not found on windows-11-arm; skipping arm64 bootstrap."
+            exit 1
+          }
+          $flutterRoot = Split-Path (Split-Path $flutterBat -Parent) -Parent
+          Write-Host "Using Flutter root: $flutterRoot"
+          echo "$flutterRoot\bin" >> $env:GITHUB_PATH
           Remove-Item -Force "$flutterRoot\bin\cache\engine-dart-sdk.stamp" -ErrorAction SilentlyContinue
           if (Test-Path "$flutterRoot\bin\internal\update_dart_sdk.ps1") {
             & "$flutterRoot\bin\internal\update_dart_sdk.ps1"
@@ -327,7 +340,17 @@ jobs:
           HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
         run: |
           brew install create-dmg
-          brew install llvm || true
+          if [ "${{ matrix.job.arch }}" = "aarch64" ]; then
+            brew install llvm || true
+          else
+            # Homebrew dropped macOS Intel bottles; use Xcode's built-in libclang instead of compiling LLVM from source.
+            XCODE_LIB="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib"
+            if [ -f "$XCODE_LIB/libclang.dylib" ]; then
+              echo "LIBCLANG_PATH=$XCODE_LIB" >> "$GITHUB_ENV"
+            elif [ -f "/Library/Developer/CommandLineTools/usr/lib/libclang.dylib" ]; then
+              echo "LIBCLANG_PATH=/Library/Developer/CommandLineTools/usr/lib" >> "$GITHUB_ENV"
+            fi
+          fi
           if ! command -v pkg-config &>/dev/null; then
               brew install pkg-config
           fi

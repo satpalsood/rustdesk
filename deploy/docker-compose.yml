@@ -25,6 +25,7 @@ services:
     environment:
       - TZ=${TZ:-UTC}
       - RUSTDESK_API_LANG=en
+      - RUSTDESK_API_ADMIN_TITLE=Ask Experts 247 - Technician Portal
       - RUSTDESK_API_RUSTDESK_ID_SERVER=remote.askexperts247.com:21116
       - RUSTDESK_API_RUSTDESK_RELAY_SERVER=remote.askexperts247.com:21117
       - RUSTDESK_API_RUSTDESK_API_SERVER=https://portal.askexperts247.com
