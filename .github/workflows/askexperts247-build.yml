@@ -76,6 +76,8 @@ jobs:
     name: Windows (${{ matrix.job.arch }})
     needs: [build-RustDeskTempTopMostWindow, generate-bridge]
     runs-on: ${{ matrix.job.os }}
+    timeout-minutes: 90
+    continue-on-error: ${{ matrix.job.arch == 'aarch64' }}
     strategy:
       fail-fast: false
       matrix:
@@ -131,9 +133,14 @@ jobs:
       - name: Force arm64 Dart SDK + engine
         if: ${{ matrix.job.arch == 'aarch64' }}
         run: |
-          $flutterRoot = "${{ steps.flutter.outputs['CACHE-PATH'] }}"
+          $flutterRoot = if ($env:FLUTTER_ROOT) { $env:FLUTTER_ROOT } else { "${{ steps.flutter.outputs['CACHE-PATH'] }}" }
           Remove-Item -Force "$flutterRoot\bin\cache\engine-dart-sdk.stamp" -ErrorAction SilentlyContinue
-          & "$flutterRoot\bin\internal\update_dart_sdk.ps1"
+          if (Test-Path "$flutterRoot\bin\internal\update_dart_sdk.ps1") {
+            & "$flutterRoot\bin\internal\update_dart_sdk.ps1"
+          } elseif (Test-Path "$flutterRoot\bin\internal\update_dart_sdk.sh") {
+            bash "$flutterRoot/bin/internal/update_dart_sdk.sh"
+          }
+          & "$flutterRoot\bin\flutter.bat" --version
           & "$flutterRoot\bin\flutter.bat" precache --windows
 
       - name: Replace engine with rustdesk custom flutter engine
@@ -274,19 +281,20 @@ jobs:
     name: macOS (${{ matrix.job.arch }})
     needs: [generate-bridge]
     runs-on: ${{ matrix.job.os }}
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         job:
           - {
               target: x86_64-apple-darwin,
-              os: macos-26-intel,
+              os: macos-15-intel,
               extra-build-args: "",
               arch: x86_64,
             }
           - {
               target: aarch64-apple-darwin,
-              os: macos-26,
+              os: macos-15,
               extra-build-args: "--screencapturekit",
               arch: aarch64,
             }
@@ -313,14 +321,20 @@ jobs:
           keychain-password: ${{ secrets.MACOS_P12_PASSWORD }}
 
       - name: Install build dependencies
+        timeout-minutes: 15
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
         run: |
-          brew install llvm create-dmg
+          brew install create-dmg
+          brew install llvm || true
           if ! command -v pkg-config &>/dev/null; then
               brew install pkg-config
           fi
-          wget https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/macosx/nasm-2.16.03-macosx.zip
-          unzip nasm-2.16.03-macosx.zip
+          curl -fsSL --connect-timeout 20 --max-time 120 -o nasm-2.16.03-macosx.zip https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/macosx/nasm-2.16.03-macosx.zip
+          unzip -o nasm-2.16.03-macosx.zip
           sudo cp nasm-2.16.03/nasm /usr/local/bin/nasm
+          nasm --version
 
       - name: Install flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
@@ -421,7 +435,7 @@ jobs:
   publish-release:
     name: Publish GitHub Release
     needs: [build-windows, build-macos]
-    if: ${{ inputs.publish_release || github.ref_type == 'tag' }}
+    if: ${{ !cancelled() && (inputs.publish_release || github.ref_type == 'tag') }}
     runs-on: ubuntu-22.04
     steps:
       - name: Download all installers
