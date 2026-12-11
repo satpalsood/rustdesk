@@ -2550,6 +2550,7 @@ fn apply_brand_defaults() {
     let mut builtin_settings = config::BUILTIN_SETTINGS.write().unwrap();
     builtin_settings.insert(keys::OPTION_HIDE_NETWORK_SETTINGS.to_owned(), "Y".to_owned());
     builtin_settings.insert(keys::OPTION_HIDE_SERVER_SETTINGS.to_owned(), "Y".to_owned());
+    builtin_settings.insert(keys::OPTION_HIDE_POWERED_BY_ME.to_owned(), "Y".to_owned());
 }
 
 pub fn load_custom_client() {
